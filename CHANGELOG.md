@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.21.0](https://github.com/growsurf/growsurf-python/compare/v1.20.2...v1.21.0) (2026-12-02)
+
+
+### Features
+
+* align campaign and participant models with the REST API ([49884c4](https://github.com/growsurf/growsurf-python/commit/49884c461bdcee9f8996fb0d919a2eaea2a29c9b))
+
 ## [1.20.2](https://github.com/growsurf/growsurf-python/compare/v1.20.1...v1.20.2) (2026-11-27)
 
 
