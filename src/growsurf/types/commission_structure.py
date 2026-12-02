@@ -22,7 +22,12 @@ class CommissionStructure(BaseModel):
 
     approval_required: Optional[bool] = FieldInfo(alias="approvalRequired", default=None)
 
-    duration: Optional[str] = None
+    duration: Optional[Literal["FOREVER", "REPEATING", "ONCE"]] = None
+    """
+    How long commissions continue to be earned for a referred customer: `FOREVER`,
+    `REPEATING`, or `ONCE`. Only applies when `event` is `SALE`. `null` for `CLICK` and
+    `LEAD` commissions, which pay once per event.
+    """
 
     duration_in_months: Optional[int] = FieldInfo(alias="durationInMonths", default=None)
 
@@ -44,7 +49,8 @@ class CommissionStructure(BaseModel):
 
     intro_amount_iso: Optional[str] = FieldInfo(alias="introAmountISO", default=None)
 
-    intro_duration: Optional[str] = FieldInfo(alias="introDuration", default=None)
+    intro_duration: Optional[Literal["REPEATING", "ONCE"]] = FieldInfo(alias="introDuration", default=None)
+    """How long the introductory rate applies: `REPEATING` or `ONCE`."""
 
     intro_duration_in_months: Optional[int] = FieldInfo(alias="introDurationInMonths", default=None)
 

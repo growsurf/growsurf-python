@@ -61,3 +61,11 @@ class CampaignCreateMobileParticipantTokenParams(TypedDict, total=False):
 
     referred_by: Annotated[str, PropertyInfo(alias="referredBy")]
     """Referrer participant ID or email address."""
+
+    us_state: Annotated[Optional[str], PropertyInfo(alias="usState")]
+    """The US state the person is in, as a two-letter code such as `FL`.
+
+    Omit it or send `null` when unknown. A signup is refused with `STATE_RESTRICTED`
+    when this state, or the state of the signup's location, is listed in
+    `compliance.blockedUsStates`. Any other value is rejected with `400`.
+    """
