@@ -375,6 +375,7 @@ class ParticipantResource(SyncAPIResource):
         referral_status: Literal["CREDIT_PENDING", "CREDIT_AWARDED"] | Omit = omit,
         referred_at: Optional[int] | Omit = omit,
         referred_by: str | Omit = omit,
+        us_state: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -429,6 +430,11 @@ class ParticipantResource(SyncAPIResource):
 
           referred_by: Referrer participant ID or email address.
 
+          us_state: The US state the person is in, as a two-letter code such as `FL`. Omit it or
+              send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this state,
+              or the state of the signup's location, is listed in `compliance.blockedUsStates`. Any
+              other value is rejected with `400`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -456,6 +462,7 @@ class ParticipantResource(SyncAPIResource):
                     "referral_status": referral_status,
                     "referred_at": referred_at,
                     "referred_by": referred_by,
+                    "us_state": us_state,
                 },
                 participant_add_params.ParticipantAddParams,
             ),
@@ -1735,6 +1742,7 @@ class AsyncParticipantResource(AsyncAPIResource):
         referral_status: Literal["CREDIT_PENDING", "CREDIT_AWARDED"] | Omit = omit,
         referred_at: Optional[int] | Omit = omit,
         referred_by: str | Omit = omit,
+        us_state: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1789,6 +1797,11 @@ class AsyncParticipantResource(AsyncAPIResource):
 
           referred_by: Referrer participant ID or email address.
 
+          us_state: The US state the person is in, as a two-letter code such as `FL`. Omit it or
+              send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this state,
+              or the state of the signup's location, is listed in `compliance.blockedUsStates`. Any
+              other value is rejected with `400`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1816,6 +1829,7 @@ class AsyncParticipantResource(AsyncAPIResource):
                     "referral_status": referral_status,
                     "referred_at": referred_at,
                     "referred_by": referred_by,
+                    "us_state": us_state,
                 },
                 participant_add_params.ParticipantAddParams,
             ),

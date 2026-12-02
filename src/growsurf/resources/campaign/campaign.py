@@ -477,6 +477,7 @@ class CampaignResource(SyncAPIResource):
         referral_status: Literal["CREDIT_PENDING", "CREDIT_AWARDED"] | Omit = omit,
         referred_at: Optional[int] | Omit = omit,
         referred_by: str | Omit = omit,
+        us_state: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -510,6 +511,11 @@ class CampaignResource(SyncAPIResource):
 
           referred_by: Referrer participant ID or email address.
 
+          us_state: The US state the person is in, as a two-letter code such as `FL`. Omit it or
+              send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this state,
+              or the state of the signup's location, is listed in `compliance.blockedUsStates`. Any
+              other value is rejected with `400`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -536,6 +542,7 @@ class CampaignResource(SyncAPIResource):
                     "referral_status": referral_status,
                     "referred_at": referred_at,
                     "referred_by": referred_by,
+                    "us_state": us_state,
                 },
                 campaign_create_mobile_participant_token_params.CampaignCreateMobileParticipantTokenParams,
             ),
@@ -557,13 +564,16 @@ class CampaignResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ReferralFlowScreenshotsResponse:
         """
-        Renders the program's current saved configuration into two preview images: the
-        referrer window a participant sees, and the referred-friend experience. Use them
-        to show a person what the draft looks like before anything launches. The images
-        render GrowSurf's own preview, not the program's installed website, so they do
-        not prove an installation. Each `url` is private and expires; capture again when
-        you need a fresh view. Only the account owner's credential can capture
-        screenshots, and the endpoint takes no request body.
+        Renders the program's current saved configuration into two preview images: what
+        a participant sees when they share, and what a referred friend sees. When the
+        program uses GrowSurf-hosted pages, the images show those pages. Otherwise they
+        show the GrowSurf window and the referred-friend experience on a sample page. If
+        a hosted page cannot be loaded, that image shows the sample page instead. Use
+        them to show a person what the draft looks like before anything launches. The
+        images do not show the program's installed website, so they do not prove an
+        installation. Each `url` is private and expires; capture again when you need a
+        fresh view. Only the account owner's credential can capture screenshots, and the
+        endpoint takes no request body.
 
         Args:
           extra_headers: Send extra headers
@@ -1734,6 +1744,7 @@ class AsyncCampaignResource(AsyncAPIResource):
         referral_status: Literal["CREDIT_PENDING", "CREDIT_AWARDED"] | Omit = omit,
         referred_at: Optional[int] | Omit = omit,
         referred_by: str | Omit = omit,
+        us_state: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1767,6 +1778,11 @@ class AsyncCampaignResource(AsyncAPIResource):
 
           referred_by: Referrer participant ID or email address.
 
+          us_state: The US state the person is in, as a two-letter code such as `FL`. Omit it or
+              send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this state,
+              or the state of the signup's location, is listed in `compliance.blockedUsStates`. Any
+              other value is rejected with `400`.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1793,6 +1809,7 @@ class AsyncCampaignResource(AsyncAPIResource):
                     "referral_status": referral_status,
                     "referred_at": referred_at,
                     "referred_by": referred_by,
+                    "us_state": us_state,
                 },
                 campaign_create_mobile_participant_token_params.CampaignCreateMobileParticipantTokenParams,
             ),
@@ -1814,13 +1831,16 @@ class AsyncCampaignResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ReferralFlowScreenshotsResponse:
         """
-        Renders the program's current saved configuration into two preview images: the
-        referrer window a participant sees, and the referred-friend experience. Use them
-        to show a person what the draft looks like before anything launches. The images
-        render GrowSurf's own preview, not the program's installed website, so they do
-        not prove an installation. Each `url` is private and expires; capture again when
-        you need a fresh view. Only the account owner's credential can capture
-        screenshots, and the endpoint takes no request body.
+        Renders the program's current saved configuration into two preview images: what
+        a participant sees when they share, and what a referred friend sees. When the
+        program uses GrowSurf-hosted pages, the images show those pages. Otherwise they
+        show the GrowSurf window and the referred-friend experience on a sample page. If
+        a hosted page cannot be loaded, that image shows the sample page instead. Use
+        them to show a person what the draft looks like before anything launches. The
+        images do not show the program's installed website, so they do not prove an
+        installation. Each `url` is private and expires; capture again when you need a
+        fresh view. Only the account owner's credential can capture screenshots, and the
+        endpoint takes no request body.
 
         Args:
           extra_headers: Send extra headers
