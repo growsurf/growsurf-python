@@ -17,7 +17,7 @@ class Payout(BaseModel):
 
     commission_ids: List[str] = FieldInfo(alias="commissionIds")
 
-    created_at: int = FieldInfo(alias="createdAt")
+    created_at: Optional[int] = FieldInfo(alias="createdAt", default=...)
 
     currency_iso: Optional[str] = FieldInfo(alias="currencyISO", default=...)
 

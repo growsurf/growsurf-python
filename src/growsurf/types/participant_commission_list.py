@@ -15,7 +15,7 @@ class Commission(BaseModel):
 
     amount: Optional[int] = FieldInfo(default=...)
 
-    created_at: int = FieldInfo(alias="createdAt")
+    created_at: Optional[int] = FieldInfo(alias="createdAt", default=...)
 
     currency_iso: str = FieldInfo(alias="currencyISO")
 

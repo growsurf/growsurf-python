@@ -13,7 +13,7 @@ __all__ = ["ReferralList", "Referral"]
 class Referral(BaseModel):
     id: str
 
-    created_at: int = FieldInfo(alias="createdAt")
+    created_at: Optional[int] = FieldInfo(..., alias="createdAt")
 
     email: str
 
@@ -21,7 +21,7 @@ class Referral(BaseModel):
 
     referred_by: str = FieldInfo(alias="referredBy")
 
-    updated_at: int = FieldInfo(alias="updatedAt")
+    updated_at: Optional[int] = FieldInfo(..., alias="updatedAt")
 
     first_name: Optional[str] = FieldInfo(alias="firstName", default=None)
 
