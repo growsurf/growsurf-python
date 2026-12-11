@@ -19,7 +19,7 @@ class Payout(BaseModel):
 
     created_at: int = FieldInfo(alias="createdAt")
 
-    currency_iso: str = FieldInfo(alias="currencyISO")
+    currency_iso: Optional[str] = FieldInfo(alias="currencyISO", default=...)
 
     participant_id: str = FieldInfo(alias="participantId")
 

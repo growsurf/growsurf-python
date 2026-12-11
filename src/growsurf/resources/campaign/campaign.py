@@ -468,6 +468,7 @@ class CampaignResource(SyncAPIResource):
         email: str,
         fingerprint: str | Omit = omit,
         first_name: str | Omit = omit,
+        group_id: Optional[str] | Omit = omit,
         ip_address: str | Omit = omit,
         is_affiliate: bool | Omit = omit,
         language: Language | Omit = omit,
@@ -497,6 +498,12 @@ class CampaignResource(SyncAPIResource):
           mobile_instance_id: Optional app-install scoped identifier for native mobile anti-fraud. Recommended
               for mobile participant creation and mobile participant token flows. The official
               mobile SDKs generate this as a lowercase UUID.
+
+          group_id: Places the new participant in this group (`grp_…`), or in Default with `null`.
+              This is a manual placement, so the groups' email and domain rules do not apply to
+              them. Applied only when this request creates the participant; to move an existing
+              participant, use Update participant. An ID that is not a group in this program returns
+              `400` and adds no one.
 
           is_affiliate: Affiliate programs only. Controls affiliate enrollment for a new participant.
 
@@ -533,6 +540,7 @@ class CampaignResource(SyncAPIResource):
                     "email": email,
                     "fingerprint": fingerprint,
                     "first_name": first_name,
+                    "group_id": group_id,
                     "ip_address": ip_address,
                     "is_affiliate": is_affiliate,
                     "language": language,
@@ -1735,6 +1743,7 @@ class AsyncCampaignResource(AsyncAPIResource):
         email: str,
         fingerprint: str | Omit = omit,
         first_name: str | Omit = omit,
+        group_id: Optional[str] | Omit = omit,
         ip_address: str | Omit = omit,
         is_affiliate: bool | Omit = omit,
         language: Language | Omit = omit,
@@ -1764,6 +1773,12 @@ class AsyncCampaignResource(AsyncAPIResource):
           mobile_instance_id: Optional app-install scoped identifier for native mobile anti-fraud. Recommended
               for mobile participant creation and mobile participant token flows. The official
               mobile SDKs generate this as a lowercase UUID.
+
+          group_id: Places the new participant in this group (`grp_…`), or in Default with `null`.
+              This is a manual placement, so the groups' email and domain rules do not apply to
+              them. Applied only when this request creates the participant; to move an existing
+              participant, use Update participant. An ID that is not a group in this program returns
+              `400` and adds no one.
 
           is_affiliate: Affiliate programs only. Controls affiliate enrollment for a new participant.
 
@@ -1800,6 +1815,7 @@ class AsyncCampaignResource(AsyncAPIResource):
                     "email": email,
                     "fingerprint": fingerprint,
                     "first_name": first_name,
+                    "group_id": group_id,
                     "ip_address": ip_address,
                     "is_affiliate": is_affiliate,
                     "language": language,
