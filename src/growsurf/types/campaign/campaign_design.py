@@ -1,9 +1,21 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Dict, Literal, Optional
-from typing_extensions import TypeAlias, TypedDict
+from typing import Dict, List, Union, Literal, Optional
+from typing_extensions import TypeAlias, TypedDict, NotRequired
 
-__all__ = ["CampaignDesign", "CampaignDesignResources", "CampaignDesignResourcesIcon"]
+__all__ = ["CampaignDesign", "CampaignDesignOfferPopupField", "CampaignDesignResources", "CampaignDesignResourcesIcon"]
+
+
+class CampaignDesignOfferPopupField(TypedDict):
+    """A field on the Claim Offer form."""
+
+    key: str
+    type: Union[Literal["text", "textarea", "number", "dropdown", "radio", "checkbox"], str]
+    label: str
+    isRequired: bool
+    title: NotRequired[str]
+    placeholder: NotRequired[str]
+    options: NotRequired[List[str]]
 
 
 class CampaignDesignResourcesIcon(TypedDict, total=False):

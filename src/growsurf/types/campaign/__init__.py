@@ -14,6 +14,7 @@ from .campaign_design import (
     CampaignDesign as CampaignDesign,
     CampaignDesignResources as CampaignDesignResources,
     CampaignDesignResourcesIcon as CampaignDesignResourcesIcon,
+    CampaignDesignOfferPopupField as CampaignDesignOfferPopupField,
 )
 from .campaign_emails import CampaignEmails as CampaignEmails
 from .referral_source import ReferralSource as ReferralSource

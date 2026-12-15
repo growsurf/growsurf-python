@@ -110,6 +110,9 @@ class DesignResource(SyncAPIResource):
 
         Args:
           body: A partial `CampaignDesign` object — only the fields you send are changed.
+              `referredExperience.offerPopupFields` replaces all visible Claim Offer fields.
+              Send 1–53 `CampaignDesignOfferPopupField` items in display order. Include exactly
+              one required `email` field. Use `text` for `email`, `firstName`, and `lastName`.
               `resources` accepts `CampaignDesignResources`: visibility, title, list/back/copy
               labels, and an icon whose type is `DEFAULT`, `IMAGE`, or `NONE`.
 
@@ -221,6 +224,9 @@ class AsyncDesignResource(AsyncAPIResource):
 
         Args:
           body: A partial `CampaignDesign` object — only the fields you send are changed.
+              `referredExperience.offerPopupFields` replaces all visible Claim Offer fields.
+              Send 1–53 `CampaignDesignOfferPopupField` items in display order. Include exactly
+              one required `email` field. Use `text` for `email`, `firstName`, and `lastName`.
               `resources` accepts `CampaignDesignResources`: visibility, title, list/back/copy
               labels, and an icon whose type is `DEFAULT`, `IMAGE`, or `NONE`.
 
