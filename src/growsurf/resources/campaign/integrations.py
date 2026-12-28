@@ -19,6 +19,7 @@ from ...types.campaign.integration_list_response import IntegrationListResponse
 
 __all__ = ["IntegrationsResource", "AsyncIntegrationsResource"]
 
+
 class IntegrationsResource(SyncAPIResource):
     """Integration status. Connecting an integration is done in the GrowSurf dashboard, so this resource is read-only."""
 
